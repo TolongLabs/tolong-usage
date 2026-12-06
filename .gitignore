@@ -1,0 +1,8 @@
+# personal data the widget writes beside itself
+last.json
+errors.log
+sample.json
+now-sample.json
+*.bak*
+__pycache__/
+Inter.ttf
