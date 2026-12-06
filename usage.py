@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 TolongLabs. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-TolongLabs-1.1
+# Free for personal, hobby, study and academic use, including changing it.
+# Commercial use (selling, paid or ad-funded services, business or client work) needs
+# written permission from TolongLabs: tolonglabs@gmail.com. Terms:
+# https://github.com/TolongLabs/tolong-license (they apply even if LICENSE.md is missing).
+
 """Print usage of every logged-in AI account on this machine as JSON, for the taskbar widget.
 
 Read-only: Claude via the OAuth usage endpoint, GPT via `codex app-server` rate limits.
@@ -16,6 +23,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+_BUILD_REF = "5404a6d49a3e"
 
 HOME = Path.home()
 SETTINGS = Path(__file__).resolve().parent / 'settings.json'  # written by the widget's Settings window

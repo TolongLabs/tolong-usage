@@ -80,6 +80,6 @@ Look and sizes are described in [design-spec.md](design-spec.md).
 
 ## Licence
 
-[TolongLabs Proprietary Source-Available Licence 1.0](LICENSE.md): free for personal and
+[TolongLabs Proprietary Source-Available Licence 1.1](LICENSE.md): free for personal and
 academic use; commercial use needs TolongLabs' permission. The licence also lives at
 [TolongLabs/tolong-license](https://github.com/TolongLabs/tolong-license).

@@ -1,3 +1,10 @@
+# Copyright (c) 2026 TolongLabs. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-TolongLabs-1.1
+# Free for personal, hobby, study and academic use, including changing it.
+# Commercial use (selling, paid or ad-funded services, business or client work) needs
+# written permission from TolongLabs: tolonglabs@gmail.com. Terms:
+# https://github.com/TolongLabs/tolong-license (they apply even if LICENSE.md is missing).
+
 """AI usage strip: six weekly-usage bars docked at the left end of the Windows taskbar.
 
 Click the strip to roll out the ring card (weekly rings + details); click again, click away or Esc to roll it back.
