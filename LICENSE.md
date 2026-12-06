@@ -1,4 +1,4 @@
-# TolongLabs Proprietary Source-Available Licence 1.0
+# TolongLabs Proprietary Source-Available Licence 1.1
 
 Copyright (c) 2026 TolongLabs. All rights reserved.
 
@@ -13,6 +13,12 @@ or third-party licence file) stays under its own licence, and this licence does 
 
 The Work is proprietary. Publishing it on GitHub or anywhere else does not make it open
 source, and does not give anyone any right except the rights written in this licence.
+
+This licence and TolongLabs' copyright apply to every copy and every part of the Work, wherever
+it is found and whatever it is called, whether or not this licence file, a file header or any
+other notice comes with it. A copy whose notices are missing or have been removed is still the
+Work, and whoever holds it has no more rights than this licence gives. If you find any part of
+the Work without this licence, these terms still apply to it.
 
 By downloading, copying, running, modifying or sharing the Work, or making any other use of it
 that needs a licence, you accept this licence. If you have not accepted it, you have no licence,
@@ -112,7 +118,13 @@ in clause 4.1;
 
 (d) remove or bypass any licence check, key or technical protection in the Work; or
 
-(e) use the name "TolongLabs", its logos or any Author's name to promote anything.
+(e) use the name "TolongLabs", its logos or any Author's name to promote anything; or
+
+(f) remove, hide or change this licence file, or any file header, NOTICE, about screen or
+other notice that names TolongLabs or this licence (including the TolongLabs notice inside an
+AGENTS.md or CLAUDE.md file), or any mark described in clause 4.7, or ask or allow any other
+person or tool to do so. You may move a notice when you change a file, and you may freely edit
+everything else in those files.
 
 4.3 Any copy of the Work that you are allowed to make must keep this licence file and every
 copyright, author and licence notice exactly as they appear in the Work.
@@ -121,7 +133,20 @@ copyright, author and licence notice exactly as they appear in the Work.
 to view and fork it inside GitHub. That permission comes from GitHub's terms, not from this
 licence, and gives no right to use any fork for any purpose that this licence forbids.
 
-4.5 Nothing in this licence limits any right the law gives you that cannot be excluded by
+4.5 AI and automated tools. If you use an AI tool, coding agent or other automated tool on
+the Work, you are responsible for what it does with the Work as if you had done it yourself.
+Telling such a tool to ignore this licence, or giving it a copy with the notices removed, does
+not widen what you may do.
+
+4.6 File notices. TolongLabs may put a short licence notice at the top of files in the Work,
+and a notice addressed to AI tools in AGENTS.md or CLAUDE.md files. Each of them is a licence notice under
+clauses 3.3 and 4.3. Where a short notice and this licence differ, this licence applies.
+
+4.7 Identifying marks. The Work may contain visible or hidden marks that identify it as
+TolongLabs' Work. If such a mark is found in software or other material, TolongLabs may rely on
+it as evidence that the material was copied from the Work.
+
+4.8 Nothing in this licence limits any right the law gives you that cannot be excluded by
 agreement.
 
 ## 5. Commercial licences
@@ -354,7 +379,10 @@ in any country where an infringement takes place.
 copyright.
 
 10.2 If you breach this licence, all your rights under it end automatically and immediately.
-TolongLabs may, in its sole discretion and in writing, reinstate them.
+TolongLabs may, in its sole discretion and in writing, reinstate them. Removing or hiding any
+notice or mark in breach of clause 4.2(f), so that the Work looks unlicensed or looks like
+someone else's work, is a deliberate and serious breach, and TolongLabs may rely on it when
+claiming damages, additional damages or an account of profits.
 
 10.3 When your rights end, you must stop using the Work and delete all copies in your
 possession or control, and confirm in writing to TolongLabs that you have done so if asked.
