@@ -1,4 +1,4 @@
-# TolongLabs Proprietary Source-Available Licence 1.1
+# TolongLabs Proprietary Source-Available Licence 1.2
 
 Copyright (c) 2026 TolongLabs. All rights reserved.
 
@@ -54,14 +54,23 @@ private, non-commercial purposes.
 university or research institute, including publishing academic papers or theses about the
 Work.
 
-**Commercial Use** means any use of the Work, or of anything made from it, that is intended
-for or directed toward commercial advantage or monetary compensation, whether direct or
-indirect. It includes, without limitation: selling, licensing or renting the Work; using it to
-provide a paid or advertising-funded product or service; using it inside a business,
-including internal business operations; using it in work done for a client or employer; and
-using it to train, fine-tune or evaluate a commercial artificial intelligence system.
-Research or teaching that is paid for or sponsored by a commercial organisation in return for
-rights in the results, or that is aimed at a commercial product, is Commercial Use.
+**Commercial Use** means selling the Work or earning money with it: any use of the Work, or of
+anything made from it, to sell, rent or license something, or to earn money or other payment,
+directly or indirectly. It includes, without limitation: selling, licensing or renting the Work
+or a copy; charging for access to it, or for features, keys, subscriptions, hosting or a service
+built on it; showing advertising in or with it; including any part of it in a product or
+service that is sold or earns money; being paid a fee (other than your normal wages) to install,
+adapt, support or teach it, including paid courses; publishing paid or monetised content built
+on it, such as monetised videos; research paid for by an organisation in return for rights in
+the results; and using it to train, fine-tune or evaluate an artificial intelligence system that
+is sold or earns money.
+
+Use that sells nothing and earns nobody money from the Work is not Commercial Use, even inside a
+company, charity, school or other organisation, or for a client or employer: for example, an
+office running it for its own staff, an employee using it at work, or a free favour for a
+client. Accepting voluntary donations for a free copy or fork is not Commercial Use, as long as
+nothing in it is locked behind a payment and donors get nothing in return. If it is unclear
+whether a use is Commercial Use, ask TolongLabs at tolonglabs@gmail.com.
 
 **Financial Year** means the period from 1 January to 31 December, or any other accounting
 period the Council adopts in writing and tells the Authors about.
@@ -95,13 +104,16 @@ Council, has no effect between you and TolongLabs.
 
 (a) Personal Use;
 
-(b) Academic Use; and
+(b) Academic Use;
 
-(c) evaluating, for up to 30 days, whether to ask TolongLabs for a commercial licence,
+(c) any other use, by any person or organisation, that is not Commercial Use; and
 
-in each case with no Commercial Use. For Academic Use, you may also share copies with your own
-students, teachers and research colleagues, provided this licence goes with every copy and
-nobody pays for them. Evaluation under paragraph (c) is not Commercial Use, but it does not
+(d) evaluating, for up to 30 days, whether to ask TolongLabs for a commercial licence,
+
+in each case with no Commercial Use. You may also give copies, changed or not, to anyone for a use
+that is not Commercial Use, including through a public repository or a free app store listing,
+provided this licence and every notice go with every copy and nobody pays for them. Evaluation
+under paragraph (d) is not Commercial Use, but it does not
 include production use, delivery to a client or any use that earns money.
 
 4.2 Except as allowed to an Author by a consent under clause 6, you must not, without TolongLabs' prior

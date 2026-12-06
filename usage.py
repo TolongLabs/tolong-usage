@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 TolongLabs. All rights reserved.
-# SPDX-License-Identifier: LicenseRef-TolongLabs-1.1
-# Free for personal, hobby, study and academic use, including changing it.
-# Commercial use (selling, paid or ad-funded services, business or client work) needs
-# written permission from TolongLabs: tolonglabs@gmail.com. Terms:
-# https://github.com/TolongLabs/tolong-license (they apply even if LICENSE.md is missing).
+# SPDX-License-Identifier: LicenseRef-TolongLabs
+# Free to use, change and share for anything that does not sell it or earn money with it.
+# Selling it or earning money with it (sales, paid features or services, ads, paid courses,
+# use in a paid product) needs written permission from TolongLabs: tolonglabs@gmail.com.
+# Terms: https://github.com/TolongLabs/tolong-license (they apply even if LICENSE.md is missing).
 
 """Print usage of every logged-in AI account on this machine as JSON, for the taskbar widget.
 
