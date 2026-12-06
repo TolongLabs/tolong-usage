@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
 """Print usage of every logged-in AI account on this machine as JSON, for the taskbar widget.
 
-Read-only, and it never reads a login file: each tool reports its own usage through its official
-command (Claude: `claude -p /usage`, GPT: `codex app-server` rate limits, Gemini: `agy -p /usage`).
-No model call is made, so nothing is spent.
+Read-only: Claude via the OAuth usage endpoint, GPT via `codex app-server` rate limits.
+No model call is made, so nothing is spent. Gemini via `agy -p /usage`.
 """
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import threading
 import time
-from datetime import datetime, timedelta, timezone
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 HOME = Path.home()
 SETTINGS = Path(__file__).resolve().parent / 'settings.json'  # written by the widget's Settings window
@@ -71,46 +70,17 @@ def read_limits(executable, codex_home, timeout=30):
         proc.wait()
 
 
-def parse_reset(text, tz):
-    """'Dec 8, 2pm' or 'Dec 6, 3:19pm' (or a bare time) in zone tz -> epoch seconds."""
-    zone = ZoneInfo(tz)
-    now = datetime.now(zone)
-    for fmt in ('%b %d, %I:%M%p', '%b %d, %I%p', '%I:%M%p', '%I%p'):
-        try:
-            t = datetime.strptime(f'{now.year} {text}', '%Y ' + fmt)  # year given so 29 Feb parses
-        except ValueError:
-            continue
-        if '%b' in fmt:
-            t = t.replace(tzinfo=zone)
-            if t < now - timedelta(days=180):  # 'Jan 2' read in late December
-                t = t.replace(year=now.year + 1)
-        else:
-            t = t.replace(year=now.year, month=now.month, day=now.day, tzinfo=zone)
-            if t < now:
-                t += timedelta(days=1)
-        return int(t.timestamp())
-    return None
-
-
-CLAUDE_ROW = re.compile(r'(Current session|Current week \(all models\)): (\d+)% used(?: · resets (.+?) \((.+?)\))?$')
-
-
 def claude(name, home):
-    # `claude -p /usage` is a local slash command of the unmodified Claude Code: it uses its own login,
-    # so this script never reads Claude credentials
-    env = dict(os.environ)
-    if home.resolve() != (HOME / '.claude').resolve():
-        env['CLAUDE_CONFIG_DIR'] = str(home)
-    text = subprocess.run([shutil.which('claude') or str(HOME / '.local/bin/claude'), '-p', '/usage'],
-                          capture_output=True, text=True, timeout=90, cwd='/tmp', env=env).stdout
+    token = json.loads((home / '.credentials.json').read_text())['claudeAiOauth']['accessToken']
+    req = urllib.request.Request('https://api.anthropic.com/api/oauth/usage', headers={
+        'Authorization': f'Bearer {token}', 'anthropic-beta': 'oauth-2025-04-20'})
+    data = json.load(urllib.request.urlopen(req, timeout=15))
     windows = []
-    for line in text.splitlines():
-        m = CLAUDE_ROW.match(line.strip())
-        if m:
-            windows.append({'label': '5h' if m[1] == 'Current session' else 'week', 'used': int(m[2]),
-                            'resets': parse_reset(m[3], m[4]) if m[3] else None})
-    if not windows:
-        raise RuntimeError('no usage rows')
+    for key, label in (('five_hour', '5h'), ('seven_day', 'week')):
+        w = data.get(key)
+        if w and w.get('utilization') is not None:
+            windows.append({'label': label, 'used': round(w['utilization']),
+                            'resets': iso_to_epoch(w.get('resets_at'))})
     return {'name': name, 'windows': windows}
 
 
@@ -165,7 +135,8 @@ def fetch_one(fn, name, home):
             return fn(name, home)
         except Exception as e:  # one broken login must not blank the whole widget
             last = e
-    return {'name': name, 'error': type(last).__name__, 'windows': []}
+    reason = f'HTTP {last.code}' if isinstance(last, urllib.error.HTTPError) else type(last).__name__
+    return {'name': name, 'error': reason, 'windows': []}
 
 
 def main():
