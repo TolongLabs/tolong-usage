@@ -18,9 +18,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HOME = Path.home()
-CLAUDE = [('cc', HOME / '.claude'), ('cc2', HOME / '.claude-account2')]
-CODEX = [('gpt', HOME / '.codex'), ('gpt2', HOME / '.codex-account2')]
-AGY = [('agy', HOME / '.gemini'), ('agy2', HOME / '.agy-account2' / '.gemini')]
+SETTINGS = Path(__file__).resolve().parent / 'settings.json'  # written by the widget's Settings window
+# id, tool, login folder inside WSL; the widget reads this list too
+DEFAULT_ACCOUNTS = [('cc', 'claude', '~/.claude'), ('cc2', 'claude', '~/.claude-account2'),
+                    ('gpt', 'codex', '~/.codex'), ('gpt2', 'codex', '~/.codex-account2'),
+                    ('agy', 'agy', '~/.gemini'), ('agy2', 'agy', '~/.agy-account2/.gemini')]
+
+
+def load_settings():
+    defaults = {'accounts': [{'id': i, 'tool': t, 'folder': f, 'name': '', 'show': True} for i, t, f in DEFAULT_ACCOUNTS],
+                'colours': 'classic', 'every': 30}
+    try:
+        saved = json.loads(SETTINGS.read_text())
+    except (OSError, ValueError):
+        return defaults
+    return {**defaults, **{k: v for k, v in saved.items() if k in defaults}}
 
 
 def iso_to_epoch(text):
@@ -129,10 +141,15 @@ def fetch_one(fn, name, home):
 
 def main():
     out = []
-    for kind, accounts in ((claude, CLAUDE), (codex, CODEX), (agy, AGY)):
-        for name, home in accounts:
-            if home.exists():
-                out.append(fetch_one(kind, name, home))
+    tools = {'claude': claude, 'codex': codex, 'agy': agy}
+    for acc in load_settings()['accounts']:
+        if not acc.get('show', True) or acc.get('tool') not in tools:
+            continue
+        home = Path(os.path.expanduser(acc['folder']))
+        if home.exists():
+            out.append(fetch_one(tools[acc['tool']], acc['id'], home))
+        else:  # no login folder: the widget leaves this account out
+            out.append({'name': acc['id'], 'missing': True, 'windows': []})
     print(json.dumps({'at': int(datetime.now(timezone.utc).timestamp()), 'accounts': out}))
 
 

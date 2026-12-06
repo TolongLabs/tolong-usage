@@ -6,3 +6,4 @@ now-sample.json
 *.bak*
 __pycache__/
 Inter.ttf
+settings.json
