@@ -54,16 +54,26 @@ Out of the box it looks for these login folders in WSL:
 | agy  | Antigravity | `~/.gemini`               |
 | agy2 | Antigravity | `~/.agy-account2/.gemini` |
 
+## What it reads, and what it never does
+
+- **It never reads your login files or tokens.** For each account it runs that tool's own
+  official usage command, and the tool uses its own login:
+  - Claude Code: `claude -p /usage` (with `CLAUDE_CONFIG_DIR` set for a second account)
+  - Codex: `codex app-server`, request `account/rateLimits/read`
+  - Antigravity: `agy -p /usage`
+- It only checks whether each login folder exists; it does not open or search anything else.
+- It sends nothing anywhere. The only network traffic is what those official tools do themselves.
+- No model is called, so no usage is spent.
+- It never opens a browser. If a login has expired, that row shows an error until you sign in
+  again in that tool.
+- It keeps the last good numbers in `last.json` and failures in `errors.log`, both beside
+  `widget.pyw`. Nothing leaves your machine.
+
 ## How it works
 
-`widget.pyw` runs `usage.py` inside WSL every 30 minutes (every 2 minutes after an error).
-`usage.py` only reads usage: Claude through its OAuth usage endpoint, Codex through
-`codex app-server`, Antigravity through `agy -p /usage`. No model is called, so nothing is
-spent. It never opens a browser: if an Antigravity sign-in has expired, that row shows an
-error until the tool refreshes its login.
-
-The widget keeps the last good numbers in `last.json` and writes failures to `errors.log`,
-both beside `widget.pyw`. Neither file leaves your machine.
+`widget.pyw` runs `usage.py` inside WSL on your chosen schedule (every 2 minutes after an
+error) and draws the strip and the ring card from its JSON output. Run `python3 test_usage.py`
+in WSL to check the usage parser.
 
 Look and sizes are described in [design-spec.md](design-spec.md).
 
